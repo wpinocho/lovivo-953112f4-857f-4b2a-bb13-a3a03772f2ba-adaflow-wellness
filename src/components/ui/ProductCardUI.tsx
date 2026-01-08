@@ -26,57 +26,59 @@ export const ProductCardUI = ({ product }: ProductCardUIProps) => {
   return (
     <HeadlessProductCard product={product}>
       {(logic) => (
-        <Card className="bg-white border border-gray-200">
-          <CardContent className="p-4">
+        <Card className="bg-white rounded-3xl border-0 shadow-lg hover:shadow-2xl transition-all duration-300 group overflow-hidden">
+          <CardContent className="p-0">
             <Link to={`/products/${logic.product.slug}`} className="block">
-              <div className="aspect-square bg-gray-100 rounded-md mb-3 overflow-hidden relative">
+              <div className="aspect-square bg-gradient-to-br from-sage-green/5 to-accent/5 overflow-hidden relative">
                 {(logic.matchingVariant?.image || (logic.product.images && logic.product.images.length > 0)) ? (
                   <img
                     src={(logic.matchingVariant?.image as any) || logic.product.images![0]}
                     alt={logic.product.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                     No image
                   </div>
                 )}
 
                 {/* Badges */}
-                <div className="absolute top-2 left-2 flex flex-col gap-1">
+                <div className="absolute top-4 left-4 flex flex-col gap-2">
                   {logic.discountPercentage && (
-                    <span className="bg-red-500 text-white text-xs px-2 py-1 rounded font-medium">
+                    <span className="bg-coral text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg">
                       -{logic.discountPercentage}%
                     </span>
                   )}
                   {logic.product.featured && (
-                    <span className="bg-orange-500 text-white text-xs px-2 py-1 rounded font-medium">
-                      Featured
+                    <span className="bg-secondary text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg">
+                      Destacado
                     </span>
                   )}
                   {!logic.inStock && (
-                    <span className="bg-gray-600 text-white text-xs px-2 py-1 rounded font-medium">
-                      Out of stock
+                    <span className="bg-muted text-muted-foreground text-xs px-3 py-1.5 rounded-full font-bold">
+                      Agotado
                     </span>
                   )}
                 </div>
               </div>
 
-              <h3 className="text-black font-medium text-sm mb-1 line-clamp-2">
-                {logic.product.title}
-              </h3>
-              {logic.product.description && (
-                <p className="text-gray-600 text-xs mb-3 line-clamp-2">
-                  {logic.product.description.replace(/<[^>]*>/g, '')}
-                </p>
-              )}
+              <div className="p-6">
+                <h3 className="text-secondary font-bold text-xl mb-2 line-clamp-2 group-hover:text-coral transition-colors">
+                  {logic.product.title}
+                </h3>
+                {logic.product.description && (
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed">
+                    {logic.product.description.replace(/<[^>]*>/g, '')}
+                  </p>
+                )}
+              </div>
             </Link>
 
             {logic.hasVariants && logic.options && (
-              <div className="mb-3 space-y-2">
+              <div className="px-6 mb-4 space-y-3">
                 {logic.options.map((opt) => (
                   <div key={opt.id}>
-                    <div className="text-xs font-medium text-black mb-1">{opt.name}</div>
+                    <div className="text-xs font-bold text-secondary mb-2">{opt.name}</div>
                     <div className="flex flex-wrap gap-2">
                       {opt.values.filter(val => logic.isOptionValueAvailable(opt.name, val)).map((val) => {
                         const isSelected = logic.selected[opt.name] === val
@@ -89,13 +91,10 @@ export const ProductCardUI = ({ product }: ProductCardUIProps) => {
                               type="button"
                               onClick={() => logic.handleOptionChange(opt.name, val)}
                               title={`${opt.name}: ${val}`}
-                              className={`h-6 w-6 rounded-full border ${
-                                logic.selected[opt.name] && !isSelected ? 'opacity-40' : ''
-                              }`}
-                              style={{ 
-                                backgroundColor: swatch, 
-                                borderColor: '#e5e7eb'
-                              }}
+                              className={`h-8 w-8 rounded-full border-2 ${
+                                isSelected ? 'border-coral ring-2 ring-coral/30' : 'border-border'
+                              } ${logic.selected[opt.name] && !isSelected ? 'opacity-40' : ''}`}
+                              style={{ backgroundColor: swatch }}
                               aria-label={`${opt.name}: ${val}`}
                             />
                           )
@@ -106,12 +105,12 @@ export const ProductCardUI = ({ product }: ProductCardUIProps) => {
                             key={val}
                             type="button"
                             onClick={() => logic.handleOptionChange(opt.name, val)}
-                            className={`border rounded px-2 py-1 text-xs font-medium ${
+                            className={`border-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                               isSelected 
-                                ? 'border-black bg-black text-white' 
+                                ? 'border-coral bg-coral text-white' 
                                 : logic.selected[opt.name] && !isSelected
-                                  ? 'border-gray-300 bg-white text-gray-700 opacity-40'
-                                  : 'border-gray-300 bg-white text-gray-700'
+                                  ? 'border-border bg-background text-muted-foreground opacity-40'
+                                  : 'border-border bg-background text-foreground hover:border-coral'
                             }`}
                             aria-pressed={isSelected}
                             aria-label={`${opt.name}: ${val}`}
@@ -127,28 +126,27 @@ export const ProductCardUI = ({ product }: ProductCardUIProps) => {
               </div>
             )}
 
-            <div className="flex items-center justify-between">
+            <div className="px-6 pb-6 flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-black font-semibold">
+                <span className="text-2xl font-bold text-secondary">
                   {logic.formatMoney(logic.currentPrice)}
                 </span>
                 {logic.currentCompareAt && logic.currentCompareAt > logic.currentPrice && (
-                  <span className="text-gray-400 text-xs line-through">
+                  <span className="text-muted-foreground text-sm line-through">
                     {logic.formatMoney(logic.currentCompareAt)}
                   </span>
                 )}
               </div>
               <Button
-                variant="outline"
-                size="sm"
+                size="lg"
                 onClick={() => {
-                  logic.onAddToCartSuccess() // Hook para features adicionales
+                  logic.onAddToCartSuccess()
                   logic.handleAddToCart()
                 }}
                 disabled={!logic.canAddToCart}
-                className="text-black border-black hover:bg-black hover:text-white disabled:opacity-50"
+                className="rounded-full font-bold px-6 gradient-cta hover:scale-105 transition-transform disabled:opacity-50"
               >
-                {logic.inStock ? 'Add' : 'Out of stock'}
+                {logic.inStock ? 'Agregar' : 'Agotado'}
               </Button>
             </div>
           </CardContent>

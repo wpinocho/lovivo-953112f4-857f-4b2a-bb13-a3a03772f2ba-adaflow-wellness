@@ -24,6 +24,11 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				'sage-green': 'hsl(var(--sage-green))',
+				cream: 'hsl(var(--cream))',
+				coral: 'hsl(var(--coral))',
+				lavender: 'hsl(var(--lavender))',
+				lime: 'hsl(var(--lime))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'

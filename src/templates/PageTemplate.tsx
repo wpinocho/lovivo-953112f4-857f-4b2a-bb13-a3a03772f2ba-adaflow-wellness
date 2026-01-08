@@ -88,9 +88,9 @@ export const PageTemplate = ({
       </div>
 
       {footer && (
-        <footer className="border-t bg-muted/30">
+        <div className="border-t">
           {footer}
-        </footer>
+        </div>
       )}
     </div>
   )
